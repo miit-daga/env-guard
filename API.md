@@ -1,4 +1,4 @@
-# 📚 env-guard API Reference
+# env-guard API Reference
 
 Complete reference for all functions, types, and options available in env-guard.
 
@@ -89,9 +89,9 @@ Validates URL format and protocol.
 
 **Example:**
 ```javascript
-validators.url('https://example.com');              // ✅ true
-validators.url('http://localhost:3000');            // ✅ true
-validators.url('javascript:alert(1)');             // ❌ 'Protocol must be one of: http:, https:, ftp:'
+validators.url('https://example.com');              // true
+validators.url('http://localhost:3000');            // true
+validators.url('javascript:alert(1)');             // 'Protocol must be one of: http:, https:, ftp:'
 ```
 
 ---
@@ -107,9 +107,9 @@ Validates port numbers.
 
 **Example:**
 ```javascript
-validators.port(3000);            // ✅ true
-validators.port(65536);          // ❌ 'Port must be between 1 and 65535'
-validators.port('not-a-number'); // ❌ 'Port must be a valid number'
+validators.port(3000);            // true
+validators.port(65536);          // 'Port must be between 1 and 65535'
+validators.port('not-a-number'); // 'Port must be a valid number'
 ```
 
 ---
@@ -122,8 +122,8 @@ Validates email format using RFC 5322 compliance.
 
 **Example:**
 ```javascript
-validators.email('user@example.com');  // ✅ true
-validators.email('invalid-email');     // ❌ 'Invalid email format'
+validators.email('user@example.com');  // true
+validators.email('invalid-email');     // 'Invalid email format'
 ```
 
 ---
@@ -139,9 +139,9 @@ Validates IPv4 and IPv6 addresses.
 
 **Example:**
 ```javascript
-validators.ip('192.168.1.1');     // ✅ true
-validators.ip('::1');             // ✅ true (IPv6)
-validators.ip('invalid-ip');      // ❌ 'Invalid IP address format'
+validators.ip('192.168.1.1');     // true
+validators.ip('::1');             // true (IPv6)
+validators.ip('invalid-ip');      // 'Invalid IP address format'
 ```
 
 ---
@@ -154,8 +154,8 @@ Validates JSON format and parses the value.
 
 **Example:**
 ```javascript
-validators.json('{"key": "value"}');  // ✅ true
-validators.json('invalid-json');      // ❌ 'Invalid JSON format'
+validators.json('{"key": "value"}');  // true
+validators.json('invalid-json');      // 'Invalid JSON format'
 ```
 
 ---
@@ -168,8 +168,8 @@ Validates string against regex pattern.
 
 **Example:**
 ```javascript
-validators.regex('abc123', /^[a-z0-9]+$/);  // ✅ true
-validators.regex('ABC!', /^[a-z0-9]+$/);    // ❌ 'Value does not match the required pattern'
+validators.regex('abc123', /^[a-z0-9]+$/);  // true
+validators.regex('ABC!', /^[a-z0-9]+$/);    // 'Value does not match the required pattern'
 ```
 
 ---
@@ -186,8 +186,8 @@ Validates string constraints.
 
 **Example:**
 ```javascript
-validators.string('hello', { minLength: 3 });    // ✅ true
-validators.string('ab', { minLength: 3 });       // ❌ 'String must be at least 3 characters long'
+validators.string('hello', { minLength: 3 });    // true
+validators.string('ab', { minLength: 3 });       // 'String must be at least 3 characters long'
 ```
 
 ---
@@ -204,8 +204,8 @@ Validates numeric constraints.
 
 **Example:**
 ```javascript
-validators.number(50, { min: 0, max: 100 });  // ✅ true
-validators.number(150, { max: 100 });         // ❌ 'Number must be no more than 100'
+validators.number(50, { min: 0, max: 100 });  // true
+validators.number(150, { max: 100 });         // 'Number must be no more than 100'
 ```
 
 ---
@@ -218,8 +218,8 @@ Validates boolean type.
 
 **Example:**
 ```javascript
-validators.boolean(true);   // ✅ true
-validators.boolean('true'); // ❌ 'Value must be a boolean'
+validators.boolean(true);   // true
+validators.boolean('true'); // 'Value must be a boolean'
 ```
 
 ## Schema Types

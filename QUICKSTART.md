@@ -1,4 +1,4 @@
-# 🚀 env-guard Quick Start Guide
+# env-guard Quick Start Guide
 
 Get up and running with env-guard in 5 minutes!
 
@@ -107,18 +107,18 @@ const schema = require('./schema');
 const result = validateEnv(schema, process.env);
 
 if (!result.success) {
-  console.error('❌ Environment validation failed:');
+  console.error('Environment validation failed:');
   result.errors.forEach(error => {
     console.log(`  ${error.field}: ${error.message}`);
   });
   process.exit(1);
 }
 
-console.log('✅ Environment validation successful!');
+console.log('Environment validation successful!');
 
 // Use the validated data
 const env = result.data;
-console.log(`🚀 Starting server on port ${env.PORT} in ${env.NODE_ENV} mode`);
+console.log(`Starting server on port ${env.PORT} in ${env.NODE_ENV} mode`);
 
 // Your app code here...
 ```
@@ -138,8 +138,8 @@ node app.js
 
 **Expected Output:**
 ```
-✅ Environment validation successful!
-🚀 Starting server on port 3000 in development mode
+Environment validation successful!
+Starting server on port 3000 in development mode
 ```
 
 ## Step 4: Generate .env.example
@@ -295,7 +295,7 @@ const schema = defineSchema({
 // Validate environment
 const envResult = validateEnv(schema, process.env);
 if (!envResult.success) {
-  console.error('❌ Environment validation failed:', envResult.errors);
+  console.error('Environment validation failed:', envResult.errors);
   process.exit(1);
 }
 
@@ -314,7 +314,7 @@ app.get('/', (req, res) => {
 });
 
 app.listen(env.PORT, () => {
-  console.log(`🚀 Server running on port ${env.PORT}`);
+  console.log(`Server running on port ${env.PORT}`);
 });
 ```
 
@@ -332,7 +332,7 @@ const schema = defineSchema({
 
 const envValidation = validateEnv(schema, process.env);
 if (!envValidation.success) {
-  console.error('❌ Environment validation failed');
+  console.error('Environment validation failed');
   process.exit(1);
 }
 
@@ -466,14 +466,14 @@ if (result.hasErrors) {
 
 ## Summary
 
-🎉 **Congratulations!** You now know how to:
+**Congratulations!** You now know how to:
 
-1. ✅ Install and set up env-guard
-2. ✅ Create schemas for environment variables
-3. ✅ Validate environment variables in your code
-4. ✅ Use the CLI tool for validation and generation
-5. ✅ Handle different environments
-6. ✅ Use advanced features like custom validators and transforms
+1. Install and set up env-guard
+2. Create schemas for environment variables
+3. Validate environment variables in your code
+4. Use the CLI tool for validation and generation
+5. Handle different environments
+6. Use advanced features like custom validators and transforms
 
 **You're ready to build robust, production-ready applications with proper environment management!**
 

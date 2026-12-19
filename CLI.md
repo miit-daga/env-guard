@@ -1,4 +1,4 @@
-# 🛠️ env-guard CLI Reference
+# env-guard CLI Reference
 
 Complete command-line interface documentation for env-guard.
 
@@ -118,14 +118,14 @@ env-guard validate --schema schema.js --detailed
 
 **Table Format (default):**
 ```
-✅ Validation successful!
+Validation successful!
 
 Environment Variables:
 ┌─────────────────┬──────────────┬─────────┐
 │ Variable        │ Type         │ Value   │
 ├─────────────────┼──────────────┼─────────┤
 │ PORT            │ port         │ 3000    │
-│ DATABASE_URL    │ url          │ ✅      │
+│ DATABASE_URL    │ url          │      │
 │ DEBUG           │ boolean      │ false   │
 └─────────────────┴──────────────┴─────────┘
 ```
@@ -159,7 +159,7 @@ Environment Variables:
 
 **Error Output:**
 ```
-❌ Validation failed!
+Validation failed!
 
 Errors:
 1. PORT: Port must be an integer between 1 and 65535
@@ -294,7 +294,7 @@ env-guard check --schema schema.js --format json
 
 **Basic Check:**
 ```
-✅ Schema is valid
+Schema is valid
 
 Schema Information:
 - Fields: 5
@@ -305,17 +305,17 @@ Schema Information:
 
 **Detailed Information:**
 ```
-✅ Schema is valid
+Schema is valid
 
 Schema Information:
 ┌─────────────────┬────────────┬──────────┬────────────┐
 │ Field           │ Type       │ Required │ Default    │
 ├─────────────────┼────────────┼──────────┼────────────┤
-│ PORT            │ port       │ ✅       │ 3000       │
-│ DATABASE_URL    │ url        │ ✅       │ -          │
-│ NODE_ENV        │ string     │ ❌       │ develop... │
-│ DEBUG           │ boolean    │ ❌       │ false      │
-│ API_KEY         │ string     │ ✅       │ -          │
+│ PORT            │ port       │       │ 3000       │
+│ DATABASE_URL    │ url        │       │ -          │
+│ NODE_ENV        │ string     │       │ develop... │
+│ DEBUG           │ boolean    │       │ false      │
+│ API_KEY         │ string     │       │ -          │
 └─────────────────┴────────────┴──────────┴────────────┘
 
 Environment Overrides:
@@ -435,9 +435,9 @@ validation.stderr.on('data', (data) => {
 
 validation.on('close', (code) => {
   if (code === 0) {
-    console.log('✅ Validation successful');
+    console.log('Validation successful');
   } else {
-    console.log('❌ Validation failed');
+    console.log('Validation failed');
     process.exit(code);
   }
 });
@@ -494,28 +494,28 @@ Create a `.env-guard.json` file in your project:
 
 **Schema file not found:**
 ```bash
-❌ Error: Schema file not found: schema.js
+Error: Schema file not found: schema.js
 
 Solution: Check the file path and ensure it exists
 ```
 
 **Invalid schema definition:**
 ```bash
-❌ Error: Schema validation failed
+Error: Schema validation failed
 
 Solution: Check schema syntax and required fields
 ```
 
 **Environment variable missing:**
 ```bash
-❌ Error: Required environment variable "DATABASE_URL" is missing
+Error: Required environment variable "DATABASE_URL" is missing
 
 Solution: Set the required environment variable
 ```
 
 **Invalid value format:**
 ```bash
-❌ Error: PORT: Port must be an integer between 1 and 65535
+Error: PORT: Port must be an integer between 1 and 65535
 
 Solution: Set a valid port number
 ```

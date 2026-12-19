@@ -1,4 +1,4 @@
-# 🐛 Troubleshooting Guide & FAQ
+# Troubleshooting Guide & FAQ
 
 Common issues, solutions, and frequently asked questions about env-guard.
 
@@ -822,10 +822,10 @@ Most issues with env-guard fall into these categories:
 4. **Framework Integration** - Load order, build-time vs runtime, configuration
 
 **Key Takeaways:**
-- ✅ Always check validation results
-- ✅ Use `env-guard check` to validate schemas
-- ✅ Enable debug mode for detailed error information
-- ✅ Start with simple examples and gradually add complexity
-- ✅ Use environment-specific rules for different deployment targets
+- Always check validation results
+- Use `env-guard check` to validate schemas
+- Enable debug mode for detailed error information
+- Start with simple examples and gradually add complexity
+- Use environment-specific rules for different deployment targets
 
 **Remember:** env-guard is designed to be helpful - if something isn't working as expected, the error messages are designed to guide you to a solution!

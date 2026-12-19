@@ -1,33 +1,33 @@
-# 🛡️ env-guard
+# env-guard
 
 [![Test Status](https://img.shields.io/badge/tests-116%20passing-brightgreen.svg)]()
 [![Coverage](https://img.shields.io/badge/coverage-94.16%25-brightgreen.svg)]()
 [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
 
-**🤖 AI-Crafted in a Day**: This entire package was vibe-coded in 1 day using MiniMax M2 LLM and GROK Code Fast 1. Zero human-written code - just pure AI creativity unleashed!
+**AI-Crafted in a Day**: This entire package was vibe-coded in 1 day using MiniMax M2 LLM and GROK Code Fast 1. Zero human-written code - just pure AI creativity unleashed!
 
 **Schema-based validator for environment variables with TypeScript support**
 
 env-guard is a zero-dependency, enterprise-grade validation library for Node.js environment variables. It provides type safety, runtime validation, automatic .env.example generation, and comprehensive error reporting.
 
-## ✨ Features
+## Features
 
-- **🔒 Type Safety**: Full TypeScript support with type inference
-- **⚡ Zero Dependencies**: Lightweight with no external dependencies
-- **🎯 Schema-Based**: Define once, validate anywhere
-- **🔄 Type Coercion**: Automatic string → number/boolean conversion
-- **✅ Built-in Validators**: URL, port, email, IP, JSON, regex validation
-- **🌍 Environment Context**: Different rules for dev/staging/production
-- **📝 Auto-Generation**: Generate .env.example files automatically
-- **🛠️ CLI Tool**: Command-line interface for validation and generation
-- **💪 Enterprise Ready**: 94.16% test coverage, comprehensive error handling
+- **Type Safety**: Full TypeScript support with type inference
+- **Zero Dependencies**: Lightweight with no external dependencies
+- **Schema-Based**: Define once, validate anywhere
+- **Type Coercion**: Automatic string → number/boolean conversion
+- **Built-in Validators**: URL, port, email, IP, JSON, regex validation
+- **Environment Context**: Different rules for dev/staging/production
+- **Auto-Generation**: Generate .env.example files automatically
+- **CLI Tool**: Command-line interface for validation and generation
+- **Enterprise Ready**: 94.16% test coverage, comprehensive error handling
 
-## 🎯 Why Choose env-guard?
+## Why Choose env-guard?
 
-### ⚡ Zero Dependencies
+### Zero Dependencies
 **Lightweight, fast, and secure.** Your project stays lean. No need to install or learn heavy schema libraries like Zod.
 
-### 🛠️ Powerful & Expressive Schema
+### Powerful & Expressive Schema
 **Define complex rules with a simple, intuitive JavaScript object.** You don't just check for a string; you validate the format and type with built-in special types.
 
 ```javascript
@@ -41,23 +41,23 @@ const schema = defineSchema({
 });
 ```
 
-### 🔄 Complete CLI Workflow
+### Complete CLI Workflow
 **A fully integrated toolchain that ensures consistency from development to production.** Go from schema definition to .env.example generation to CI validation with a single, reliable tool.
 
-### 🏢 Enterprise-Ready
+### Enterprise-Ready
 **Built-in support for environment-specific rules** makes managing complex deployments for development, staging, and production trivial.
 
-## 📊 How env-guard is Different
+## How env-guard is Different
 
 | Feature | env-guard (Your Library) | Zod-based Validators | .env.example Validators |
 |---------|---------------------------|---------------------|------------------------|
 | Dependencies | Zero | Requires Zod | Often none |
 | Schema | Powerful JS Object | Zod Schema (external) | Limited (file-based) |
 | Built-in Types | port, url, ip, email | string, number, etc. | No types, just keys |
-| CLI Toolchain | ✅ Yes (Generate, Validate, Check) | Usually none | Usually none |
+| CLI Toolchain | Yes (Generate, Validate, Check) | Usually none | Usually none |
 | Learning Curve | Minimal (Just JS objects) | Moderate (Learn Zod) | Minimal |
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Installation
 
@@ -95,18 +95,18 @@ const schema = defineSchema({
 const result = validateEnv(schema, process.env);
 
 if (result.success) {
-  console.log('✅ Validation successful!');
+  console.log('Validation successful!');
   console.log('PORT:', result.data.PORT);
   console.log('NODE_ENV:', result.data.NODE_ENV);
 } else {
-  console.log('❌ Validation failed:');
+  console.log('Validation failed:');
   result.errors.forEach(error => {
     console.log(`- ${error.field}: ${error.message}`);
   });
 }
 ```
 
-## 📋 API Reference
+## API Reference
 
 ### Core Functions
 
@@ -181,37 +181,37 @@ env-guard automatically coerces string values to their target types:
 
 #### URL Validator
 ```javascript
-validators.url('https://example.com'); // ✅ true
-validators.url('http://localhost:3000'); // ✅ true
-validators.url('invalid-url'); // ❌ 'Invalid URL format'
+validators.url('https://example.com'); // true
+validators.url('http://localhost:3000'); // true
+validators.url('invalid-url'); // 'Invalid URL format'
 ```
 
 #### Port Validator
 ```javascript
-validators.port(3000); // ✅ true
-validators.port(65536); // ❌ 'Port must be between 1 and 65535'
+validators.port(3000); // true
+validators.port(65536); // 'Port must be between 1 and 65535'
 ```
 
 #### Email Validator
 ```javascript
-validators.email('user@example.com'); // ✅ true
-validators.email('invalid-email'); // ❌ 'Invalid email format'
+validators.email('user@example.com'); // true
+validators.email('invalid-email'); // 'Invalid email format'
 ```
 
 #### IP Validator
 ```javascript
-validators.ip('192.168.1.1'); // ✅ true
-validators.ip('::1'); // ✅ true (IPv6)
-validators.ip('invalid-ip'); // ❌ 'Invalid IP address format'
+validators.ip('192.168.1.1'); // true
+validators.ip('::1'); // true (IPv6)
+validators.ip('invalid-ip'); // 'Invalid IP address format'
 ```
 
 #### JSON Validator
 ```javascript
-validators.json('{"key": "value"}'); // ✅ true
-validators.json('invalid-json'); // ❌ 'Invalid JSON format'
+validators.json('{"key": "value"}'); // true
+validators.json('invalid-json'); // 'Invalid JSON format'
 ```
 
-## 🛠️ CLI Tool
+## CLI Tool
 
 env-guard includes a powerful CLI for validation and .env.example generation.
 
@@ -242,7 +242,7 @@ env-guard check --schema schema.js
 env-guard check --schema schema.js --detailed
 ```
 
-## 🌟 Advanced Features
+## Advanced Features
 
 ### Custom Validators
 ```javascript
@@ -293,7 +293,7 @@ const result = validateEnv(defineSchema(schema), env, 'production');
 // API_URL becomes required in production environment
 ```
 
-## 🏗️ Framework Integration
+## Framework Integration
 
 ### Express.js
 ```javascript
@@ -334,7 +334,7 @@ const schema = defineSchema({
 
 const envValidation = validateEnv(schema, process.env);
 if (!envValidation.success) {
-  console.error('❌ Environment validation failed:');
+  console.error('Environment validation failed:');
   envValidation.errors.forEach(error => {
     console.error(`  ${error.field}: ${error.message}`);
   });
@@ -349,7 +349,7 @@ module.exports = {
 };
 ```
 
-## 📝 Example Files
+## Example Files
 
 See the `examples/` directory for complete integration examples:
 
@@ -358,7 +358,7 @@ See the `examples/` directory for complete integration examples:
 - `nextjs-integration.js` - Next.js integration
 - `nestjs-integration.js` - NestJS integration
 
-## 🐛 Error Handling
+## Error Handling
 
 env-guard provides detailed, actionable error messages:
 
@@ -389,7 +389,7 @@ console.log(result.errors);
 // ]
 ```
 
-## 🔧 Development
+## Development
 
 ```bash
 # Install dependencies
@@ -408,11 +408,11 @@ npm run build
 node bin/env-guard.js validate --schema schema.js
 ```
 
-## 📄 License
+## License
 
 MIT License - see [LICENSE](LICENSE) file for details.
 
-## 🤝 Contributing
+## Contributing
 
 We welcome contributions! Here's how you can help:
 
@@ -430,30 +430,30 @@ We welcome contributions! Here's how you can help:
 - Update documentation for API changes
 - Ensure all tests pass before submitting
 
-## 🆘 Support
+## Support
 
 Need help? Here are your options:
 
-### 📖 Documentation
+### Documentation
 - [API Reference](API.md)
 - [CLI Documentation](CLI.md)
 - [Quick Start Guide](QUICKSTART.md)
 - [Troubleshooting](TROUBLESHOOTING.md)
 
-### 🐛 Issues
+### Issues
 Found a bug? [Open an issue](https://github.com/miit-daga/env-guard/issues) on GitHub.
 
-### 💬 Discussions
+### Discussions
 Have questions or ideas? [Start a discussion](https://github.com/miit-daga/env-guard/discussions) on GitHub.
 
-## 👤 Author
+## Author
 
 **Miit Daga**
 
-💼 [LinkedIn](https://www.linkedin.com/in/miit-daga/)  
-🌐 [Website](https://miitdaga.dev/)
+[LinkedIn](https://www.linkedin.com/in/miit-daga/)  
+[Website](https://miitdaga.in/)
 
-## 📊 Test Coverage
+## Test Coverage
 
 - **116 tests passing** (100% success rate)
 - **94.16% code coverage**
@@ -462,4 +462,4 @@ Have questions or ideas? [Start a discussion](https://github.com/miit-daga/env-g
 
 ---
 
-**Built with ❤️ for the Node.js community**
+**Built with for the Node.js community**
